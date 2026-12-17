@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "question": "HTML nima?",
+    "answer": "Belgilash tili",
+    "acceptedAnswers": [
+      "HyperText Markup Language",
+      "Veb sahifa tuzilishini belgilash tili"
+    ],
+    "keywords": [
+      "belgilash",
+      "markup",
+      "web",
+      "sahifa",
+      "HTML"
+    ],
+    "synonyms": {
+      "belgilash": [
+        "markup",
+        "razmetka"
+      ]
+    },
+    "explanation": "HTML veb sahifa tuzilishini belgilash uchun ishlatiladi."
+  },
+  {
+    "id": 2,
+    "question": "PHP nima?",
+    "answer": "Server tomonidagi dasturlash tili",
+    "acceptedAnswers": [
+      "Backend dasturlash tili"
+    ],
+    "keywords": [
+      "PHP",
+      "backend",
+      "server"
+    ],
+    "synonyms": {
+      "server": [
+        "backend"
+      ]
+    },
+    "explanation": "PHP backend dasturlash tilidir."
+  }
+]

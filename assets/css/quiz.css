@@ -1,0 +1,87 @@
+/* SMART EXAM MASTER — test ekrani va Multiple Choice variantlari */
+
+.test-head {
+  position: sticky; top: 0; z-index: 25;
+  padding: calc(8px + var(--sat)) calc(14px + var(--sar)) 10px calc(14px + var(--sal));
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(14px); backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.test-head .th-row { display: flex; align-items: center; gap: 8px; max-width: 980px; margin: 0 auto; }
+.test-head .th-count { font-weight: 750; font-variant-numeric: tabular-nums; }
+.test-head .th-timer { font-variant-numeric: tabular-nums; color: var(--text-2); font-weight: 650; display: inline-flex; align-items: center; gap: 4px; }
+.test-head .progress { max-width: 980px; margin: 8px auto 0; }
+
+.q-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px; box-shadow: var(--shadow-sm); }
+.q-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
+.q-text { font-size: 1.12em; font-weight: 650; line-height: 1.45; margin: 0; }
+
+.options { display: grid; gap: 10px; margin-top: 16px; }
+.option {
+  display: flex; align-items: flex-start; gap: 12px; width: 100%; text-align: left;
+  padding: 14px; border-radius: 16px; border: 1.5px solid var(--border); background: var(--surface);
+  color: var(--text); font: inherit; font-size: .95em; line-height: 1.45; cursor: pointer;
+  transition: border-color .15s, background .15s, transform .08s; touch-action: manipulation;
+}
+.option:hover { border-color: var(--border-strong); }
+.option:active { transform: scale(.99); }
+.option .letter {
+  flex: none; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center;
+  font-weight: 760; background: var(--surface-2); color: var(--text-2); font-size: .92em;
+}
+.option .otext { flex: 1; min-width: 0; white-space: pre-line; overflow-wrap: anywhere; }
+.option .omark { flex: none; width: 22px; height: 22px; margin-top: 5px; }
+.option.selected { border-color: var(--primary); background: var(--primary-soft); }
+.option.selected .letter { background: var(--primary); color: var(--primary-ink); }
+.option.correct { border-color: var(--good-fill); background: var(--good-soft); }
+.option.correct .letter { background: var(--good-fill); color: #fff; }
+.option.correct .omark { color: var(--good); }
+.option.wrong { border-color: var(--bad-fill); background: var(--bad-soft); }
+.option.wrong .letter { background: var(--bad-fill); color: #fff; }
+.option.wrong .omark { color: var(--bad); }
+.option[disabled] { cursor: default; }
+.option[disabled]:active { transform: none; }
+
+.feedback { margin-top: 14px; border-radius: 16px; padding: 14px 16px; animation: viewIn .25s var(--ease); }
+.feedback.good { background: var(--good-soft); }
+.feedback.bad { background: var(--bad-soft); }
+.feedback.warn { background: var(--warn-soft); }
+.feedback h3 { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.feedback.good h3 { color: var(--good); }
+.feedback.bad h3 { color: var(--bad); }
+.feedback.warn h3 { color: var(--warn); }
+
+.test-foot {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  padding: 10px calc(14px + var(--sar)) calc(10px + var(--sab)) calc(14px + var(--sal));
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px);
+  border-top: 1px solid var(--border);
+}
+.test-foot .tf-row { display: flex; gap: 10px; max-width: 980px; margin: 0 auto; }
+.test-foot .btn { flex: 1; }
+.test-foot .btn.grid-btn { flex: none; }
+
+/* Savollar to‘ri (navigatsiya) */
+.qgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 8px; }
+.qgrid button {
+  min-height: 46px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--surface);
+  font: inherit; font-weight: 700; font-size: .9em; color: var(--text-2); cursor: pointer; position: relative; font-variant-numeric: tabular-nums;
+}
+.qgrid button.answered { background: var(--primary-soft); border-color: transparent; color: var(--primary); }
+.qgrid button.current { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary) inset; }
+.qgrid button.is-correct { background: var(--good-soft); color: var(--good); border-color: transparent; }
+.qgrid button.is-partial { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+.qgrid button.is-wrong { background: var(--bad-soft); color: var(--bad); border-color: transparent; }
+.qgrid button.flagged::after { content: ""; position: absolute; top: 4px; right: 4px; width: 7px; height: 7px; border-radius: 50%; background: var(--warn-fill); }
+.qgrid button .w-dot { position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%); width: 14px; height: 3px; border-radius: 2px; background: var(--accent); opacity: .6; }
+
+.setup-option { display: grid; gap: 8px; }
+.choice-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
+.choice-grid button, .choice {
+  min-height: 48px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text);
+  font: inherit; font-weight: 650; font-size: .92em; cursor: pointer; padding: 8px 10px; text-align: center; line-height: 1.25;
+}
+.choice-grid button small { display: block; font-weight: 500; color: var(--text-3); font-size: .8em; }
+.choice-grid button[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+.choice-grid button[aria-pressed="true"] small { color: var(--primary); }

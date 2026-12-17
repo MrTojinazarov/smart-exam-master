@@ -1,0 +1,11 @@
+{
+  "name": "smart-exam-master",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Oflayn imtihon, test va yozma javoblarni lokal baholash tizimi (PWA, 100% client-side)",
+  "scripts": {
+    "start": "node tools/serve.js 8080",
+    "test": "node tests/engines.test.js && node tests/written-engine.test.js",
+    "test:e2e": "node tests/e2e.test.js"
+  }
+}

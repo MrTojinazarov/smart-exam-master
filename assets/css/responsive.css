@@ -1,0 +1,66 @@
+/* SMART EXAM MASTER — moslashuvchan maket: telefon, planshet, kompyuter;
+ * iOS Safe Area, virtual klaviatura va 100vh muammolari. */
+
+/* Virtual klaviatura ochiq: pastki panellar textarea va tugmalarni yopmasligi uchun yashiriladi */
+body.kb-open .tabbar,
+body.kb-open .test-foot { display: none; }
+body.kb-open .view { padding-bottom: 24px; }
+
+@media (min-width: 560px) {
+  .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mode-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mode-card { flex-direction: column; align-items: flex-start; }
+  .mode-card .chev { display: none; }
+  .overlay { align-items: center; padding: 20px; }
+  .modal { border-radius: 22px; padding-bottom: 0; }
+  .seg-legend { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 380px) {
+  .view { padding-left: calc(12px + var(--sal)); padding-right: calc(12px + var(--sar)); }
+  .q-card, .card { padding: 14px; }
+  .option { padding: 12px; }
+  .hero .hero-stats { gap: 14px; }
+  .grid-2.collapse { grid-template-columns: 1fr; }
+}
+
+/* Planshet va kompyuter: yon panel */
+@media (min-width: 960px) {
+  :root { --tabbar-h: 0px; }
+  .tabbar { display: none; }
+  .sidebar {
+    display: flex; flex-direction: column; gap: 4px;
+    position: sticky; top: 0; height: 100dvh; width: 250px; flex: none;
+    padding: 20px 14px; border-right: 1px solid var(--border); background: var(--surface);
+  }
+  body.focus-mode .sidebar { display: none; }
+  .sidebar .brand { display: flex; align-items: center; gap: 10px; padding: 4px 10px 18px; font-weight: 800; letter-spacing: -.01em; }
+  .sidebar .brand img { width: 34px; height: 34px; border-radius: 9px; }
+  .sidebar .brand small { display: block; font-weight: 500; color: var(--text-3); font-size: .72em; letter-spacing: 0; }
+  .sidebar a {
+    display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 11px;
+    color: var(--text-2); text-decoration: none; font-weight: 620; font-size: .94em;
+  }
+  .sidebar a:hover { background: var(--surface-2); color: var(--text); }
+  .sidebar a.active { background: var(--primary-soft); color: var(--primary); }
+  .sidebar .nav-sep { height: 1px; background: var(--border); margin: 10px 8px; }
+  .sidebar .sb-foot { margin-top: auto; font-size: .78em; color: var(--text-3); padding: 10px 12px; }
+  .view { padding-top: 18px; padding-bottom: 48px; }
+  body.focus-mode .view { padding-bottom: 120px; }
+  .topbar .menu-btn { display: none; }
+  .toasts { bottom: 24px; }
+  .q-text { font-size: 1.22em; }
+}
+
+/* Kichik balandlik (telefon yotiq holatda) */
+@media (max-height: 480px) and (orientation: landscape) {
+  .test-foot { padding-top: 6px; padding-bottom: calc(6px + var(--sab)); }
+  .test-foot .btn { min-height: 40px; }
+  .answer-box textarea { min-height: 110px; }
+}
+
+/* PWA (standalone) rejimida status-bar ostidan joy */
+@media (display-mode: standalone) {
+  .topbar, .test-head { padding-top: calc(10px + var(--sat)); }
+}
